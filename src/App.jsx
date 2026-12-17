@@ -74,7 +74,7 @@ if (pais) {
   codigoPais = "";
 }
 const consulta = codigoPais ? `${ciudad},${codigoPais}` : ciudad;
- const url = `http://localhost:3000/api/buscar?q=${encodeURIComponent(consulta)}`;
+ const url = `https://aplicacion-del-clima-duoe.onrender.com/api/buscar?q=${encodeURIComponent(consulta)}`;
 
 axios.get(url, { timeout: 10000 })
   .then((res) => {
@@ -119,7 +119,7 @@ const seleccionarCiudad = (place) => {
 }, []);
 
   useEffect(() => {
-    if (coords) {const url =`http://localhost:3000/api/clima?lat=${coords.lat}&lon=${coords.lon}`;
+    if (coords) {const url = `https://aplicacion-del-clima-duoe.onrender.com/api/clima?lat=${coords.lat}&lon=${coords.lon}`;
          axios
         .get(url, { timeout: 10000 })
         .then(res => {
