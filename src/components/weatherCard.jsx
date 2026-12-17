@@ -2,16 +2,15 @@ import React, { useState } from "react";
 
 const WeatherCard = ({ weather, temp }) => {
   const [isCelsius, setIsCelsius] = useState(true);
-   console.log(weather)
   const handleChangeTemp = () => setIsCelsius(!isCelsius);
 
   return (
 
     <div className="caja">
     <article>
-      <h1>Weather App</h1>
+      <h1>Mi aplicación del clima</h1>
       <h2>
-        {weather?.name}, {weather?.sys.country}
+      {weather?.name ?? "Consultando ubicación"}, {weather?.sys?.country ?? ""}
       </h2>
       <div className="datos">
         <div className="img">
@@ -20,32 +19,34 @@ const WeatherCard = ({ weather, temp }) => {
               weather &&
               `https://openweathermap.org/img/wn/${weather.weather[0].icon}@4x.png`
             }
-            alt=""
+            alt={`Icono del clima: ${weather?.weather?.[0]?.description || "condición actual"}`}
           />
         </div>
         <section>
-          <h3>"{weather?.weather[0].description} "</h3>
+          <h3>{weather?.weather?.[0]?.description || "Cargando descripción..."}</h3>
           <ul className="columnas">
             <li>
-              <span>Wind speed </span>
-              <span className="resp">{weather?.wind.speed} m/s </span>
+              <span>Velocidad del viento</span>
+              <span className="resp">{weather?.wind?.speed ?? "--"} m/s</span>
             </li>
             <li>
-              <span>Clouds</span>
-              <span>{weather?.clouds.all} % </span>
+              <span>Nubosidad</span>
+              <span>{weather?.clouds?.all ?? "--"} %</span>
             </li>
             <li>
-              <span>Pressure</span>
-              <span>  {weather?.main.pressure}     hPa </span>
+              <span>Presión</span>
+              <span>{weather?.main?.pressure ?? "--"} hPa</span>
             </li>
           </ul>
         </section>
       </div>
 
-      <h2> {isCelsius ? `${temp?.celsius} *C` : `${temp?.farenheit} *F`} </h2>
+      <h2 className="temperatura">
+      {isCelsius ? `${temp?.celsius} °C` : `${temp?.fahrenheit} °F`}
+      </h2>
       <button className="bto-cambio" onClick={handleChangeTemp}>
-        {isCelsius ? `change to *F` : `change to *C`}{" "}
-      </button>
+  {isCelsius ? "Cambiar a °F" : "Cambiar a °C"}
+</button>
     </article>
 
     </div>

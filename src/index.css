@@ -1,80 +1,269 @@
-
-
 body {
-    background-image: url('/clima1.jpg'); /* Ruta de la imagen en relación con la carpeta public */
-    background-size: cover; /* se Ajusta el tamaño de la imagen para cubrir todo el fondo */
-    background-repeat: no-repeat; /*  se Evita la repetición de la imagen */
-    background-attachment: fixed; /*  se Fija la imagen de fondo */
-    
+  margin: 0;
+  min-height: 100vh;
+   background-image: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   }
-  
- 
-
-  
   h1 {
     font-size: 24px;
     margin-bottom: 10px;
   }
   
-  
-  
-  
-  
   span {
-    vertical-align: auto;
-    font-style: roman;
-    color: black;
-  }
-  @media(min-width: 768px){.caja {
-  width: 400px; /* Cambia el ancho  */
-  height: 600px; /* Cambia la altura  */
-  background-color: white;
+  vertical-align: auto;
+  font-style: normal;
+  color: black;
+}
+  .caja {
+  width: 90%;
+  max-width: 760px;
+  min-height: 380px;
+  padding: 20px 35px;
+  box-sizing: border-box;
+  background-color: rgba(255, 255, 255, 0.88);
   text-align: center;
-  border: 2px solid #333;
-  border-radius: 10px;
-   }
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+
 }
 
 .columnas {
-    display: grid;
-    grid-template-columns: repeat(1, 1fr); /* Cambiar el número de columnas. */
-    gap: 3px; /* Espacio entre columnas */
-    list-style: none;
-    padding: 0;
-  }
-  
-  /* Estilos opcionales para los elementos <li> */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
   .columnas li {
-    background-color: white;
-    padding: 10px;
-    border: 0px solid #ccc;
-  }
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 20px 12px;
+  border: 1px solid rgba(37, 99, 235, 0.15);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.columnas li:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+.columnas li span {
+  font-size: 17px;
+  font-weight: 800;
+  color: #172554;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.12);
+}
   
     
       
 
-  .bto-cambio{
-    
-        background-color: gray;
-        color: #ffffff;
-        border: none;
-        padding: 10px 20px;
-        cursor: pointer;
-        border-radius: .3rem;
-        transition: background-color 0.3s ease; /* Transición suave para el cambio de color */
-      }
-      
+  .bto-cambio {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  padding: 14px 28px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
       .bto-cambio:hover {
-        background-color: green; /* Color cuando se pasa el cursor */
-      }
+       background-color: green;
+       transform: scale(1.05);
+       box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3);
+       }
       
-      .bto-cambio:focus {
-        outline: none; /* Elimina el borde al hacer clic en el botón */
-      }
       
-      /* Estilos adicionales  */
-      .bto-cambio:hover {
-        transform: scale(1.05); /* Escalar ligeramente cuando se pasa el cursor */
-        box-shadow: 0px 5px 15px rgba(0, 0, 0, 0.3); /* Sombra cuando se pasa el cursor */
+      .bto-cambio:focus-visible {
+        outline: 3px solid #2563eb;
+        outline-offset: 3px;
       }
-      
+  #root{
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 600px) {
+  .caja {
+    width: 94%;
+    min-height: auto;
+    padding: 20px 15px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
+
+.columnas {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+}
+
+.fondo-clima {
+  width: 100%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: grid;
+  place-items: center;
+  transition: background-image 0.5s ease-in-out;
+}
+
+.temperatura {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1e3a8a;
+  margin: 15px 0;
+  text-shadow: 1px 2px 3px rgba(0, 0, 0, 0.15);
+}
+
+.cargando {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffffff;
+  text-align: center;
+}
+
+.spinner {
+  width: 45px;
+  height: 45px;
+  border: 5px solid rgba(255, 255, 255, 0.3);
+  border-top: 5px solid #2563eb;
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+.cargando p {
+  font-size: 23px;
+  font-weight: 800;
+  margin: 0;
+  text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cargando small {
+  font-size: 14px;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-clima {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 25px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.error-clima p {
+  color: #b91c1c;
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.error-clima button {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.error-clima button:hover {
+  background-color: #1e40af;
+}
+
+.buscador-ciudad {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 450px;
+  margin: 20px auto;
+}
+
+.buscador-ciudad input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  font-size: 16px;
+  outline: none;
+}
+
+.buscador-ciudad button {
+  padding: 12px 20px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.buscador-ciudad button:hover {
+  background-color: #1e40af;
+}
+
+.lista-localidades {
+  width: 100%;
+  max-width: 450px;
+  margin: 0 auto 20px;
+  padding: 0;
+  list-style: none;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.lista-localidades li button {
+  width: 100%;
+  padding: 12px 15px;
+  border: none;
+  border-bottom: 1px solid #ddd;
+  background: transparent;
+  color: #172554;
+  text-align: left;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.lista-localidades li button:hover {
+  background-color: #dbeafe;
+}
