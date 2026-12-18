@@ -66,7 +66,8 @@ Aplicacion-del-clima/
 │
 ├── public/
 │   └── fondos/
-│
+│├── screenshots/
+│   └── pantalla-principal.png
 ├── src/
 │   ├── components/
 │   ├── App.jsx
@@ -161,3 +162,17 @@ Ingeniero de Sistemas | Desarrollador Web Full Stack Junior
 Colombia
 
 Proyecto personal de desarrollo web, creado como parte de mi proceso de aprendizaje y fortalecimiento de habilidades Full Stack.
+
+## Capturas de pantalla
+
+### Pantalla principal
+![Pantalla principal](screenshots/pantalla-principal.png)
+
+### Búsqueda de ciudades
+![Búsqueda de ciudades](screenshots/busqueda-ciudad.png)
+
+### Información meteorológica
+![Información meteorológica](screenshots/clima-ciudad.png)
+
+### Versión móvil
+![Versión móvil](screenshots/vista-movil.png)
