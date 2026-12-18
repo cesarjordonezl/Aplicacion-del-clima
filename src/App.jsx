@@ -119,7 +119,7 @@ const seleccionarCiudad = (place) => {
 }, []);
 
   useEffect(() => {
-    if (coords) {const url = `https://aplicacion-del-clima-duoe.onrender.com/api/clima?lat=${coords.lat}&lon=${coords.lon}`;
+        if (coords) {const url = `https://aplicacion-del-clima-duoe.onrender.com/api/clima?lat=${coords.lat}&lon=${coords.lon}`;
          axios
         .get(url, { timeout: 10000 })
         .then(res => {

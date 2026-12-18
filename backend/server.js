@@ -51,7 +51,8 @@ if (
         params: {
           lat,
           lon,
-          appid: process.env.OPENWEATHER_API_KEY
+          appid: process.env.OPENWEATHER_API_KEY,
+          lang: "es"
         },
         timeout: 10000
       }
